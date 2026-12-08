@@ -51,4 +51,4 @@ with open(snakemake.log[0], "w") as log_f:
         & (res_df["log2FoldChange"].abs() > float(snakemake.params.lfc_threshold))
     ].copy()
     de_df.to_csv(snakemake.output.de_genes, sep="\t")
-    print(f"Geni DE significativi trovati: {len(de_df)}")
+    print(f"Saved {len(de_df)} significant DE genes in {snakemake.output.de_genes}")
