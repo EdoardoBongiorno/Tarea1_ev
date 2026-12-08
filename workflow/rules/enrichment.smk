@@ -18,3 +18,22 @@ rule run_enrichr:
         "../envs/deseq2.yaml"
     script:
         "../scripts/run_enrichr.py"
+
+
+rule plot_enrichr:
+    input:
+        table="results/{subset}/enrichr_{direction}_{library}.tsv"
+    output:
+        plot="results/{subset}/enrichr_{direction}_{library}.png"
+    params:
+        top_terms=config["enrichment"]["top_terms"]
+    wildcard_constraints:
+        subset=r"full|n[0-9]+_s[0-9]+",
+        direction=r"up|down",
+        library=r"go_bp|reactome"
+    log:
+        "logs/plot_enrichr_{subset}_{direction}_{library}.log"
+    conda:
+        "../envs/deseq2.yaml"
+    script:
+        "../scripts/plot_enrichr.py"
