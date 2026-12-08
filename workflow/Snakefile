@@ -14,4 +14,10 @@ rule all:
             "results/full/enrichr_{direction}_{library}.tsv",
             direction=config["enrichment"]["directions"],
             library=list(config["enrichment"]["libraries"].keys()),
+        ),
+        expand(
+            "results/{subset}/enrichr_{direction}_{library}.png",
+            subset=config["enrichment"]["subsets"],
+            direction=config["enrichment"]["directions"],
+            library=list(config["enrichment"]["libraries"].keys()),
         )
