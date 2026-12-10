@@ -17,11 +17,21 @@ with open(snakemake.log[0], "w") as log_f:
     keep = (counts >= min_count).sum(axis=1) >= k
     counts_filt = counts.loc[keep]
 
-    print(f"Subset: {snakemake.wildcards.subset} | k={k} | Geni mantenuti: {len(counts_filt)}/{len(counts)}")
+    print(f"Subset: {snakemake.wildcards.subset} | k={k} | Keeped genes: {len(counts_filt)}/{len(counts)}")
 
     design_formula = snakemake.params.design
-    if "plate" in design_formula and meta["plate"].nunique() < 2:
-        design_formula = "~ site"
+    min_n_plate = int(snakemake.config["deseq2"].get("min_n_for_plate", 0))
+
+    plate_counts = meta["plate"].value_counts()
+
+    if "plate" in design_formula:
+        too_few_plates = len(plate_counts) < 2
+        tiny_plate_group = (plate_counts < 2).any()
+        small_sample = len(meta) < min_n_plate
+
+        if too_few_plates or tiny_plate_group or small_sample:
+            design_formula = "~ site"
+    print(f"Design used for {snakemake.wildcards.subset}: {design_formula}")   
 
     dds = DeseqDataSet(
         counts=counts_filt.T.astype(int),
