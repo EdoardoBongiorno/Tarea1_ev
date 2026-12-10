@@ -22,16 +22,17 @@ with open(snakemake.log[0], "w") as log_f:
     design_formula = snakemake.params.design
     min_n_plate = int(snakemake.config["deseq2"].get("min_n_for_plate", 0))
 
-    plate_counts = meta["plate"].value_counts()
+    if "plate" in design_formula and "plate" in meta.columns:
+        ct = pd.crosstab(meta["site"], meta["plate"])
+        has_enough_plates = ct.shape[1] >= 2
+        each_plate_in_both_groups = (ct >= 1).all(axis=0).all()
+        enough_samples = len(meta) >= min_n_plate
 
-    if "plate" in design_formula:
-        too_few_plates = len(plate_counts) < 2
-        tiny_plate_group = (plate_counts < 2).any()
-        small_sample = len(meta) < min_n_plate
-
-        if too_few_plates or tiny_plate_group or small_sample:
+        if not (has_enough_plates and each_plate_in_both_groups and enough_samples):
             design_formula = "~ site"
-    print(f"Design used for {snakemake.wildcards.subset}: {design_formula}")   
+
+    print(f"Design used for {snakemake.wildcards.subset}: {design_formula}")
+          
 
     dds = DeseqDataSet(
         counts=counts_filt.T.astype(int),
