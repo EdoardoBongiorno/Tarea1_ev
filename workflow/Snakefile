@@ -2,6 +2,7 @@ configfile: "config/config.yaml"
 
 include: "rules/deseq2.smk"
 include: "rules/enrichment.smk"
+include: "rules/subsampling.smk"
 
 rule all:
     input:
@@ -20,4 +21,15 @@ rule all:
             subset=config["enrichment"]["subsets"],
             direction=config["enrichment"]["directions"],
             library=list(config["enrichment"]["libraries"].keys()),
-        )
+        ),
+        expand(
+            "results/n{n}_s{seed}/samples.tsv",
+            n=config["subsampling"]["sizes"],
+            seed=config["subsampling"]["seeds"],
+        ),
+        expand(
+            "results/n{n}_s{seed}/de_genes.tsv",
+            n=config["subsampling"]["sizes"],
+            seed=config["subsampling"]["seeds"],
+        ),
+        "results/summary/n_de.tsv"

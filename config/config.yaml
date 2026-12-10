@@ -12,6 +12,11 @@ deseq2:
   plate_strategy: "stratified"
   min_n_for_plate: 10
 
+design:
+  condition_column: "site"
+  test: "Primary_Solid_Tumor"
+  reference: "Solid_Tissue_Normal"
+
 subsampling:
   sizes: [3, 5, 10, 20]
   seeds: [1, 2, 3, 4, 5]
