@@ -4,9 +4,9 @@ import sys
 import pandas as pd
 
 
-with open(snakemake.log[0], "w") as log_f:
-    sys.stderr = log_f
-    sys.stdout = log_f
+log_f = open(snakemake.log[0], "w", buffering=1)
+sys.stderr = log_f
+sys.stdout = log_f
 
 rows = []
 pattern = re.compile(r"n([0-9]+)_s([0-9]+)")

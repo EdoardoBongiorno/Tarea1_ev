@@ -37,3 +37,44 @@ rule aggregate_n_de:
         "../envs/deseq2.yaml"
     script:
         "../scripts/aggregate_n_de.py"
+        
+rule summary_metrics:
+    input:
+        full_de="results/full/de_genes.tsv",
+        full_all="results/full/deseq2_results.tsv",
+        sub_de=expand(
+            "results/n{n}_s{seed}/de_genes.tsv",
+            n=config["subsampling"]["sizes"],
+            seed=config["subsampling"]["seeds"],
+        ),
+        sub_all=expand(
+            "results/n{n}_s{seed}/deseq2_results.tsv",
+            n=config["subsampling"]["sizes"],
+            seed=config["subsampling"]["seeds"],
+        ),
+    output:
+        tsv="results/summary/metrics.tsv",
+        png="results/summary/metrics.png",
+    log:
+        "logs/summary_metrics.log",
+    conda:
+        "../envs/deseq2.yaml"
+    script:
+        "../scripts/compute_metrics.py"
+
+
+rule plot_benchmarks:
+    input:
+        benchmarks=expand(
+            "benchmarks/deseq2_n{n}_s{seed}.tsv",
+            n=config["subsampling"]["sizes"],
+            seed=config["subsampling"]["seeds"],
+        ),
+    output:
+        png="results/summary/benchmark.png",
+    log:
+        "logs/plot_benchmarks.log",
+    conda:
+        "../envs/deseq2.yaml"
+    script:
+        "../scripts/plot_benchmarks.py"

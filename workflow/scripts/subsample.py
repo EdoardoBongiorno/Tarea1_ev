@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 
 
-with open(snakemake.log[0], "w") as log_f:
-    sys.stderr = log_f
-    sys.stdout = log_f
+log_f = open(snakemake.log[0], "w", buffering=1)
+sys.stderr = log_f
+sys.stdout = log_f
 
 metadata = pd.read_csv(snakemake.input.metadata, index_col=0)
 condition_column = snakemake.params.condition_column

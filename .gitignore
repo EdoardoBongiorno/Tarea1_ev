@@ -6,4 +6,4 @@ results/*
 logs/*
 !logs/.gitkeep
 .snakemake/
-.venv/
+.venv/benchmarks/
