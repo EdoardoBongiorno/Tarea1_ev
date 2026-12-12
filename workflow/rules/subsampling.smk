@@ -9,8 +9,8 @@ rule subsample:
         reference=config["design"]["reference"],
         plate_column="plate",
         plate_strategy=config["deseq2"]["plate_strategy"],
-        n="{n}",
-        seed="{seed}"
+        n=lambda wildcards: wildcards.n,
+        seed=lambda wildcards: wildcards.seed
     wildcard_constraints:
         n=r"[0-9]+",
         seed=r"[0-9]+"
