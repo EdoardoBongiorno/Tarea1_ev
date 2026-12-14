@@ -13,4 +13,4 @@ with open(snakemake.log[0], "w") as log_f:
     meta_full.index.name = "sample_id"
 
     meta_full.to_csv(snakemake.output.samples, sep="\t")
-    print(f"Coorte completa salvata: {len(meta_full)} campioni.")
+    print(f"Full cohort saved: {len(meta_full)} samples.")

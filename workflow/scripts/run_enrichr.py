@@ -12,10 +12,10 @@ with open(snakemake.log[0], "w") as log_f:
     direction = snakemake.wildcards.direction
     library_name = snakemake.params.library_name
 
-    # Background esplicito: tutti i geni che hanno superato il filtro di espressione
+    # Explicit background: all genes that passed the expression filter
     background_genes = all_df["gene"].astype(str).tolist()
 
-    # Selezione geni up o down regolati
+    # Selection of up or down regulated genes
     if direction == "up":
         gene_list = all_df.loc[
             (all_df["padj"] < alpha) & (all_df["log2FoldChange"] > lfc_thresh), "gene"
@@ -25,9 +25,9 @@ with open(snakemake.log[0], "w") as log_f:
             (all_df["padj"] < alpha) & (all_df["log2FoldChange"] < -lfc_thresh), "gene"
         ].astype(str).tolist()
     else:
-        raise ValueError(f"Direzione non valida: {direction}")
+        raise ValueError(f"Invalid direction: {direction}")
 
-    print(f"Subset: {snakemake.wildcards.subset} | {direction} | {library_name} | Geni query: {len(gene_list)} | Background: {len(background_genes)}")
+    print(f"Subset: {snakemake.wildcards.subset} | {direction} | {library_name} | Query genes: {len(gene_list)} | Background: {len(background_genes)}")
 
     if len(gene_list) == 0:
         pd.DataFrame().to_csv(snakemake.output.table, sep="\t", index=False)
@@ -43,4 +43,4 @@ with open(snakemake.log[0], "w") as log_f:
 
     res = enr.results
     res.to_csv(snakemake.output.table, sep="\t", index=False)
-    print(f"Termini trovati: {len(res)}")
+    print(f"Terms found: {len(res)}")
