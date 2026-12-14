@@ -17,7 +17,7 @@ with open(snakemake.log[0], "w") as log_f:
     keep = (counts >= min_count).sum(axis=1) >= k
     counts_filt = counts.loc[keep]
 
-    print(f"Subset: {snakemake.wildcards.subset} | k={k} | Keeped genes: {len(counts_filt)}/{len(counts)}")
+    print(f"Subset: {snakemake.wildcards.subset} | k={k} | Kept genes: {len(counts_filt)}/{len(counts)}")
 
     design_formula = snakemake.params.design
     min_n_plate = int(snakemake.config["deseq2"].get("min_n_for_plate", 0))
