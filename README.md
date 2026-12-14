@@ -24,7 +24,3 @@ snakemake --rulegraph | dot -Tpng > results/rulegraph.png
 - `results/summary/`: tabla agregada de genes DE (`n_de.tsv`), métricas de estabilidad (`metrics.tsv`, `metrics.png`) y tiempos de ejecución (`benchmark.png`).
 - `benchmarks/` y `logs/`: métricas de rendimiento y registros de ejecución de cada regla.
 - `informe.pdf`: informe científico con la metodología, resultados y discusión.
-
-## Contribuciones
-- **Martina Bertolini:** Configuración inicial del proyecto, perfil de Snakemake y entornos Conda (`environment.yml`, `workflow/envs/deseq2.yaml`), implementación del Bloque A (cohorte completa con `PyDESeq2`, tablas y gráficos Volcano/MA), Bloque B (reglas parametrizadas con comodines para enriquecimiento con `gseapy`), reglas de métricas y benchmarks del Bloque D (`compute_metrics.py`, `plot_benchmarks.py`) y redacción del informe final (`informe.pdf`).
-- **Edoardo Bongiorno:** Creación del repositorio en GitHub y estructura de ramas, implementación del Bloque C (`subsample.py` con semillas reproducibles y regla de agregación `aggregate_n_de.py`), gestión adaptativa de la covariable `plate` en `run_deseq2.py`, reglas de visualización de enriquecimiento (`plot_enrichr.py`) y revisión del flujo completo.
