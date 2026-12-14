@@ -18,7 +18,7 @@ n = int(snakemake.params.n)
 seed = int(snakemake.params.seed)
 
 if n < 1:
-    raise ValueError("n deve essere un numero positivo")
+    raise ValueError("n must be a positive number")
 
 selected_frames = []
 
@@ -26,7 +26,7 @@ for group_number, group in enumerate((test, reference)):
     candidates = metadata.loc[metadata[condition_column] == group].copy()
     if len(candidates) < n:
         raise ValueError(
-            f"Il gruppo {group} ha {len(candidates)} campioni, meno dei {n} richiesti"
+            f"Group {group} has {len(candidates)} samples, fewer then the {n} requested"
         )
 
     if plate_strategy == "stratified" and plate_column in candidates.columns:
@@ -71,7 +71,7 @@ subsample = pd.concat(selected_frames).sort_index()
 subsample.to_csv(snakemake.output.samples, sep="\t")
 
 print(
-    f"Subcampione n={n}, seed={seed}: "
-    f"{len(subsample)} campioni totali"
+    f"Subcsample n={n}, seed={seed}: "
+    f"{len(subsample)} total samples"
 )
 print(subsample[condition_column].value_counts().to_string())
